@@ -1,0 +1,21 @@
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Events = ReplicatedStorage:WaitForChild("Events"):WaitForChild("Game")
+
+-- Перехват создания предмета (узнаем, что реально выпало)
+Events.CreateItem.OnClientEvent:Connect(function(parent, model, isFake)
+    -- parent обычно содержит имя игрока или номер стола
+    local owner = tostring(parent)
+    local itemName = tostring(model)
+    
+    print("---------------------------------")
+    print("[LOG] Предмет создан для: " .. owner)
+    print("[LOG] Реальный предмет: " .. itemName)
+    -- isFake может быть аргументом правдивости, если он передается сервером
+    print("[LOG] Технический флаг (isFake?): ", isFake)
+    print("---------------------------------")
+end)
+
+-- Перехват заявлений (что игрок говорит в чат/меню)
+Events.SetClaims.OnClientEvent:Connect(function(claim1, claim2)
+    print("⚠️ Игрок сделал заявление: " .. tostring(claim1) .. " и " .. tostring(claim2))
+end)
